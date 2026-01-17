@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+:root{
+  --girlName:"Parnika "; /* ✨ CHANGE NAME */
+}
+
+body{
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("https://drive.google.com/thumbnail?id=1XCPs1eVlC7LND6Y0yI1ggs6VmPjrP9qq&sz=w2000")
+    center/cover fixed;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+header h1{font-family: "Georgia" ;font-size:7.5rem;animation:zoom 1.5s ease;}
+header h2{font-family: "Georgia";font-size:6.0rem;color:#d9bf2a;margin-top:18px;}
+header p{font-size:2.3rem;opacity:.9;margin-top:10px;}
+
+section{padding:100px 8%;text-align:center;}
+h2{font-size:2.8rem;margin-bottom:35px;}
+
+/* COUNTDOWN */
+#countdown{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;}
+.time{
+  background:rgba(0,0,0,.6);
+  padding:30px;
+  border-radius:25px;
+  min-width:120px;
+}
+.time h3{font-size:2.8rem;}
+#ageInline{margin-top:30px;font-size:3.5rem;color:#FFD700;}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+  gap:30px;
+}
+.gallery img{
+  width:100%;
+  border-radius:30px;
+  transition:.6s;
+}
+.gallery img:hover{transform:scale(1.1);}
+
+/* MESSAGE BOX */
+.box{
+  background:rgba(255,255,255,.15);
+  padding:50px;
+  border-radius:30px;
+  backdrop-filter:blur(10px);
+  font-size:1.2rem;
+}
+
+textarea{
+  width:100%;
+  min-height:200px;
+  border-radius:25px;
+  border:none;
+  padding:25px;
+  font-size:1.1rem;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  resize:none;
+}
+textarea::placeholder{color:#ddd;}
+
+button{
+  margin-top:20px;
+  padding:15px 40px;
+  border:none;
+  border-radius:30px;
+  background:#FFD700;
+  font-size:1.1rem;
+  cursor:pointer;
+}
+/* CANDLES */
+.candles{display:flex;justify-content:center;gap:20px;}
+.candle{
+  width:25px;height:100px;
+  background:#ffddaa;
+  border-radius:12px;
+  position:relative;
+}
+.flame{
+  width:18px;height:35px;
+  background:radial-gradient(circle,#fff,#ff9900,#ff4500);
+  position:absolute;
+  top:-35px;left:3px;
+  border-radius:50%;
+  animation:flicker .2s infinite alternate;
+}
+
+/* MUSIC */
+#musicBox{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:rgba(0,0,0,.6);
+  padding:15px;
+  border-radius:25px;
+  z-index:9999;
+}
+audio{width:260px;}
+
+/* FULLSCREEN AGE */
+#ageScreen{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#000,#111);
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+}
+#ageScreen h1{
+  font-size:9rem;
+  color:#FFD700;
+  animation:pulse 2s infinite;
+}
+#closeAge{
+  padding:14px 30px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:30px;
+  background:#ff5555;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:12px;
+  height:12px;
+  animation:fall linear infinite;
+  z-index:9999;
+}
+
+.fade{opacity:0;transform:translateY(40px);transition:1s;}
+.fade.show{opacity:1;transform:none;}
+
+footer{padding:40px;text-align:center;opacity:.8;}
+
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+@keyframes flicker{from{transform:scale(1);}to{transform:scale(1.15);}}
+@keyframes zoom{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+@keyframes pulse{from{transform:scale(1);}to{transform:scale(1.08);}}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 DRIVE MUSIC -->
+<div id="musicBox">
+<audio controls autoplay>
+  <source src="https://res.cloudinary.com/dogxv5hqg/video/upload/v1768656007/Dooron_Dooron_Lyrical_Video_-_Unplugged_Paresh_Pahuja_Shiv_Tandan_T-Series_ifyxoo.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<header>
+<h1>Happy Birthday </h1>
+<h2 id="girlName"></h2>
+<p>This page is only for you💙</p>
+</header>
+
+<section class="fade">
+<h2>Birthday Countdown ⏳</h2>
+<div id="countdown">
+  <div class="time"><h3 id="d">0</h3><p>Days</p></div>
+  <div class="time"><h3 id="h">0</h3><p>Hours</p></div>
+  <div class="time"><h3 id="m">0</h3><p>Minutes</p></div>
+  <div class="time"><h3 id="s">0</h3><p>Seconds</p></div>
+</div>
+<div id="ageInline">20 🎂</div>
+</section>
+
+<section class="fade">
+<h2>Our Memories 📸</h2>
+<div class="gallery">
+<img src="https://drive.google.com/thumbnail?id=1hp-4gzpiTXIL7c3IFcREBBmQ_jRAp0kz&sz=w1800">
+<img src="https://drive.google.com/thumbnail?id=14Q20X4mNBQB0Md_eAuGQQSu2FCUcyQr6&sz=w1800">
+<img src="https://drive.google.com/thumbnail?id=1cvdsbM4jLDUPXOF5elG-4LP6YqbOledc&sz=w1800">
+<img src="https://drive.google.com/thumbnail?id=14hgQWmLsG0uAjlHae0txZcBy3CXsQGwg&sz=w1800">
+<img src="https://drive.google.com/thumbnail?id=1B8gzlWUc4P7AgFSmKshVCTn0-RxaWp1I&sz=w1800">
+</div>
+</section>
+
+<section class="fade">
+<h2>Make a Wish </h2>
+<div class="candles">
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+</section>
+
+<section class="fade">
+<h2>Message 💌</h2>
+<div class="box">
+<p>Dear Parnika,</p>  
+
+<p> 20th Birthday!</p> 
+
+    <p>Happy 20th Birthday! This milestone is so special, and I feel grateful to be able to wish you on this day. You’re stepping into a new decade of your life, full of dreams, challenges, and opportunities waiting to unfold.</p>
+    
+    <p>I still remember when we first met in college. At that time, I was going through one of my lowest phases, and you stood by me. You didn’t just help me with studies you guided me, explained things patiently, and gave me strength when I needed it most. For that, I will always be thankful.</p>
+    
+    <p>Our library sessions are some of my favorite memories. Sitting across from each other, sometimes in silence, sometimes sharing thoughts it was never just about books. It was about companionship, about knowing someone was there to support and understand. Those moments may seem ordinary, but to me, they hold extraordinary meaning.</p>
+    
+    <p>As you continue your journey with CMA, I want to wish you the very best. I know how hardworking and determined you are, and I have no doubt you’ll achieve great success. The path may be demanding, but you’ve already proven that you have the resilience to overcome challenges. Keep believing in yourself you’re destined to shine.</p>
+    
+    <p>On your 20th birthday, my wish for you is simple: may you always find joy in the little things, courage in the difficult times, and love in every corner of your life. May your dreams unfold beautifully, and may you never lose the warmth and kindness that make you who you are.</p>
+    
+    <p>Thank you, Parnika, for being you for guiding me, for helping me when I needed it most, and for inspiring me with your strength. I hope this year brings you endless happiness, success in your studies, and memories that will stay with you forever.</p>
+    
+    <p class="signature">With gratitude and best wishes,<br>Harshit<3</p>
+
+</div>
+</section>
+
+
+
+<!-- HER MESSAGE TO YOU -->
+<section class="fade">
+<h2>Your Feelings 💭</h2>
+<div class="box">
+<form action="https://formsubmit.co/harshit.verma0078@gmail.com" method="POST">
+<textarea name="message" placeholder="Write anything you feel after seeing this 💖"></textarea>
+<input type="hidden" name="_subject" value="Message from Birthday Website">
+<input type="hidden" name="_captcha" value="false">
+<button type="submit">Send to Harshit</button>
+</form>
+</div>
+</section>
+<footer> by HARSHIT VERMA<3</footer>
+<!-- AGE SCREEN -->
+<div id="ageScreen">
+<h1 id="ageText">20</h1>
+<p>ho gayi partyyyyyy partyyyyy</p>
+<button id="closeAge" onclick="closeAge()">✂ Back</button>
+</div>
+
+<script>
+/* NAME */
+document.getElementById("girlName").innerText =
+getComputedStyle(document.documentElement)
+.getPropertyValue("--girlName").replace(/"/g,"");
+
+/* CONFETTI */
+function blast(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+
+/* AGE */
+const birthYear=2006; // 🔧 change
+const age=new Date().getFullYear()-birthYear;
+ageInline.innerText="She is now "+age+" 🎂";
+
+/* COUNTDOWN */
+const birthDate=new Date("2026-01-18 00:00:00").getTime(); // 🔧 change
+const timer=setInterval(()=>{
+  const now=new Date().getTime();
+  let diff=birthDate-now;
+  if(diff<=0){
+    clearInterval(timer);
+    showAge();
+    return;
+  }
+  d.innerText=Math.floor(diff/(1000*60*60*24));
+  h.innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  m.innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+  s.innerText=Math.floor((diff%(1000*60))/1000);
+},1000);
+
+function showAge(){
+  ageText.innerText=age;
+  ageScreen.style.display="flex";
+  blast();
+}
+function closeAge(){ageScreen.style.display="none";}
+
+/* FADE */
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".fade").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("show");
+}});
+});
+</script>
+
+</body>
+</html>
